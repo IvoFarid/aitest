@@ -1,0 +1,43 @@
+---
+interface Props {
+  variant?: "default" | "outline" | "ghost";
+  size?: "default" | "sm" | "icon";
+  class?: string;
+  type?: "button" | "submit" | "reset";
+  [key: string]: any;
+}
+
+const {
+  variant = "default",
+  size = "default",
+  class: className = "",
+  type = "button",
+  ...rest
+} = Astro.props as Props;
+
+const variantClasses = {
+  default: "bg-primary text-primary-foreground shadow hover:opacity-90",
+  outline:
+    "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+  ghost: "hover:bg-accent hover:text-accent-foreground",
+};
+
+const sizeClasses = {
+  default: "h-10 px-4 py-2",
+  sm: "h-9 rounded-md px-3",
+  icon: "h-10 w-10",
+};
+---
+
+<button
+  type={type}
+  class:list={[
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+    variantClasses[variant],
+    sizeClasses[size],
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</button>
