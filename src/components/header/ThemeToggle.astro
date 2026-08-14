@@ -1,0 +1,76 @@
+---
+import Button from "../ui/Button.astro";
+---
+
+<Button
+  variant="outline"
+  size="sm"
+  id="theme-toggle"
+  type="button"
+  class="group"
+  aria-label="Cambiar tema"
+>
+  <svg
+    class="h-4 w-4 sun-icon text-amber-500"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+  </svg>
+  <svg
+    class="hidden h-4 w-4 moon-icon text-slate-200"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+  </svg>
+  <span class="hidden sm:inline theme-label">Modo oscuro</span>
+</Button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+  const themeLabel = toggle?.querySelector(".theme-label");
+  const sunIcon = toggle?.querySelector(".sun-icon");
+  const moonIcon = toggle?.querySelector(".moon-icon");
+
+  const setTheme = (darkMode: boolean) => {
+    root.classList.toggle("dark", darkMode);
+    const label = darkMode ? "Modo claro" : "Modo oscuro";
+
+    if (themeLabel) {
+      themeLabel.textContent = label;
+    }
+
+    if (sunIcon) {
+      sunIcon.classList.toggle("hidden", darkMode);
+    }
+
+    if (moonIcon) {
+      moonIcon.classList.toggle("hidden", !darkMode);
+    }
+
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+  };
+
+  const savedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
+
+  setTheme(shouldUseDark);
+
+  toggle?.addEventListener("click", () => {
+    setTheme(!root.classList.contains("dark"));
+  });
+</script>

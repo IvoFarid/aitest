@@ -1,0 +1,19 @@
+---
+const items = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Contacto", href: "#contacto" },
+];
+---
+
+<nav class="hidden items-center gap-6 md:flex" aria-label="Navegación principal">
+  {items.map((item) => (
+    <a
+      href={item.href}
+      class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>

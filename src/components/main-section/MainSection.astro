@@ -1,0 +1,53 @@
+---
+import Button from "../ui/Button.astro";
+
+const highlights = [
+  { label: "Tecnologías", value: "JavaScript, TypeScript, React, Astro, SQL, Git" },
+  { label: "Experiencia", value: "Más de 3 años desarrollando soluciones web y analizando requerimientos." },
+  { label: "Enfoque", value: "Diseño funcional, código limpio y entrega de valor real." },
+];
+---
+
+<main class="mx-auto max-w-6xl px-6 py-16">
+  <section class="grid items-center gap-10 md:grid-cols-2" id="inicio">
+    <div>
+      <p class="mb-4 inline-flex rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+        Perfil profesional
+      </p>
+      <h1 class="text-4xl font-black tracking-tight text-foreground sm:text-5xl">
+        Analista Programador Universitario
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+        Soy Ana, una profesional apasionada por el desarrollo de software, la resolución de
+        problemas y la mejora continua. Me especializo en crear soluciones funcionales, claras y
+        orientadas a resultados para personas y negocios.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <Button class="px-5 py-3 text-sm font-semibold shadow-sm">Ver proyectos</Button>
+        <Button variant="outline" class="px-5 py-3 text-sm font-semibold">Contactar</Button>
+      </div>
+    </div>
+
+    <aside class="rounded-2xl border border-border bg-card p-6 shadow-sm">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-sm text-muted-foreground">Especialidad</p>
+          <h2 class="text-2xl font-bold">Desarrollo Full Stack</h2>
+        </div>
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-xl font-bold text-primary">
+          AP
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm text-muted-foreground">
+        {highlights.map((item) => (
+          <div class="rounded-lg border border-border bg-muted/50 p-4">
+            <p class="font-semibold text-foreground">{item.label}</p>
+            <p class="mt-1">{item.value}</p>
+          </div>
+        ))}
+      </div>
+    </aside>
+  </section>
+</main>

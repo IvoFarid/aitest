@@ -1,0 +1,17 @@
+---
+const profile = {
+  name: "Ana Pérez",
+  role: "Analista Programador Universitario",
+  initials: "AP",
+};
+---
+
+<div class="flex items-center gap-3">
+  <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-sm">
+    {profile.initials}
+  </div>
+  <div>
+    <p class="text-lg font-semibold tracking-tight text-foreground">{profile.name}</p>
+    <p class="text-xs text-muted-foreground">{profile.role}</p>
+  </div>
+</div>
